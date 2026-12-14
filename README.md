@@ -1,4 +1,4 @@
-# Ký hiệu tiếng Việt · LB1 v1.0
+# Ký hiệu tiếng Việt · LB1 v1.1 (ABI v1 bất biến)
 
 Trang tĩnh, không backend, không API, không gửi văn bản. Mở index.html cùng các tệp JS/CSS hoặc phục vụ bằng GitHub Pages.
 
@@ -15,3 +15,9 @@ node test.cjs
 
 ## Nguồn
 Xem SOURCES.md. Long Ngo · CVNSS4.0 (Kiều Trường Lâm và Trần Tư Bình) · UndertheseaNLP (Apache-2.0).
+
+## Ma trận 6 thanh (v1.1)
+
+Phụ âm đầu × vần không thanh × 6 thanh; 38880 ô sau khi nạp hai nguồn cố định. Chính: 6653 dạng phân biệt; mở rộng: 7884. Đỏ = ngoài cả hai danh sách, vàng = chỉ nguồn mở rộng, xanh = danh sách chính. Tra cứu chính xác cho cả các dạng không ráp được. Không suy diễn nghĩa hoặc khẩu ngữ chỉ từ membership. Nạp trực tiếp qua GitHub raw ở commit 3ce1108c934ef69f9a57a4f5d40c9da32f428d38, hoặc chọn hai tệp TXT cục bộ; không sao chép danh sách vào repo vì upstream không có giấy phép rõ ràng. Font Google Noto Sans/Noto Serif có fallback offline. ABI LB1 và data.js không đổi; các dạng mới ngoài ID dùng khung raw.
+
+Kiểm thử: node test-atlas.cjs vietnamesesyllable.txt vietnamesesyllable_7884.txt

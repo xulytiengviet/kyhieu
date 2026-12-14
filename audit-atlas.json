@@ -1,0 +1,49 @@
+{
+  "primary": 6653,
+  "extended": 7884,
+  "extendedOnly": 1234,
+  "rimes": 240,
+  "onsets": 27,
+  "slots": 38880,
+  "slotCounts": {
+    "yes": 6656,
+    "extended": 1046,
+    "bad": 31178
+  },
+  "variants": 39176,
+  "uniqueVariants": 39105,
+  "primaryOutsideMatrix": 14,
+  "extendedOutsideMatrix": 137,
+  "example": [
+    {
+      "w": "cưng",
+      "status": "yes"
+    },
+    {
+      "w": "cừng",
+      "status": "bad"
+    },
+    {
+      "w": "cứng",
+      "status": "yes"
+    },
+    {
+      "w": "cửng",
+      "status": "extended"
+    },
+    {
+      "w": "cững",
+      "status": "bad"
+    },
+    {
+      "w": "cựng",
+      "status": "bad"
+    }
+  ],
+  "lb1Roundtrip": 23597,
+  "core": {
+    "ok": true,
+    "tests": 23,
+    "failures": []
+  }
+}
