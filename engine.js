@@ -1,0 +1,16 @@
+globalThis.LBEngine=function engine(D,C){
+ const words=[...new Set(D.onset.flatMap(o=>D.rimes.map(r=>o+r)))].sort(), ids=new Map(words.map((w,i)=>[w,i])), attested=new Set(D.observed);
+ const lower=s=>s.normalize("NFC").toLocaleLowerCase("vi");
+ const hex=s=>Array.from({length:s.length},(_,i)=>s.charCodeAt(i).toString(16).padStart(4,"0")).join("");
+ function unhex(s){if(!/^(?:[0-9a-f]{4})+$/u.test(s))throw Error("Dữ liệu UTF-16 không hợp lệ");let a="";for(let i=0;i<s.length;i+=4)a+=String.fromCharCode(parseInt(s.slice(i,i+4),16));return a}
+ const parts=s=>String(s).match(/[\p{L}\p{M}]+|[^\p{L}\p{M}]+/gu)||[];
+ const code=w=>C.fromCqn(w).cvss;
+ function encode(s){return ["LB1",...parts(s).map(p=>{const w=lower(p),i=ids.get(w);return i===undefined?"u:"+hex(p):"g:"+i+":"+encodeURIComponent(code(w))+(w===p?"":":"+hex(p))})].join("|")}
+ function decode(s){const a=String(s).split("|");if(a.shift()!=="LB1")throw Error("Sai phiên bản LB1");let out="";for(const item of a){const t=item.split(":");if(t[0]==="u"&&t.length===2)out+=unhex(t[1]);else if(t[0]==="g"&&(t.length===3||t.length===4)&&/^(0|[1-9][0-9]*)$/.test(t[1])){const w=words[Number(t[1])];if(w===undefined||encodeURIComponent(code(w))!==t[2])throw Error("ID hoặc CVNSS không khớp");const p=t.length===4?unhex(t[3]):w;if(lower(p)!==w)throw Error("Thông tin phục hồi không khớp");out+=p}else throw Error("Khung LB1 không hợp lệ")}if(encode(out)!==s)throw Error("Khung LB1 không canonical");return out}
+ function rule(w){const n=w.normalize("NFD"),plain=n.replace(/\p{M}/gu,"");const shape=n.replace(/[\u0300\u0301\u0303\u0309\u0323]/gu,"").normalize("NFC");if(/(?:ch|c|p|t)$/.test(plain)&&!/[\u0301\u0323]/u.test(n))return "Âm cuối tắc chỉ kết hợp thanh sắc hoặc nặng";if(/^(?:k|gh|ngh)(?![eêi])/u.test(shape))return "Phụ âm đầu không phù hợp e/ê/i";if(/^(?:c(?!h)|ng(?!h)|g(?!h|i))[eêi]/u.test(shape))return "Quy tắc c/k, g/gh, ng/ngh";return ""}
+ function status(w){const reason=rule(w);return reason?{key:"bad",label:"Sai quy tắc",reason:reason+(attested.has(w)?" · Có mặt trong nguồn (có thể là nhiễu).":"")} :attested.has(w)?{key:"yes",label:"Có ghi nhận",reason:"Có trong từ vựng CVNCor/Underthesea; không khẳng định nghĩa độc lập."}:{key:"unknown",label:"Chưa ghi nhận",reason:"Không có trong nguồn đối chiếu; không đủ căn cứ kết luận vô nghĩa."}}
+ function glyph(i){let dots="";for(let b=0;b<16;b++){let x=10+(b%4)*12,y=10+Math.floor(b/4)*12;dots+=(i&(1<<b))?'<path d="M'+(x-3)+' '+(y+3)+'l6 -6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>':'<circle cx="'+x+'" cy="'+y+'" r="1.3" fill="currentColor"/>'}return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="2" width="52" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 12V2h10" fill="none" stroke="currentColor" stroke-width="3"/>'+dots+'</svg>'}
+ function candidates(s){return [...new Set(C.candidatesForWord(s,"cvss"))].map(w=>({w,valid:C.fromCqn(w).cvss.toLocaleLowerCase("vi")===s.toLocaleLowerCase("vi"),status:status(lower(w))}))}
+ return {words,ids,attested,lower,parts,code,encode,decode,status,glyph,candidates}
+};
+if(typeof module!=='undefined')module.exports=globalThis.LBEngine;

@@ -1,0 +1,5 @@
+# Nguồn & ghi nhận
+
+- Converter do người dùng cung cấp: 5.0.0-audit-safe; Git blob 1d9d336bf19d8aa59807761cf02f99f35718748e; nguồn [CVNSS4.0](https://github.com/xulytiengviet/CVNSS4.0/blob/main/assets/cvnss-converter.js). Giữ nguyên thông báo gốc. CVNSS4.0 do Kiều Trường Lâm và Trần Tư Bình đồng sáng tác; thông tin đăng ký bản quyền 1850/2020/QTG ngày 25/3/2020 theo ghi nhận của dự án CVNCor. Không suy diễn giấy phép tái phân phối converter từ giấy phép của giao diện.
+- Dữ liệu dẫn xuất: 6.427 dạng chữ lấy cột Unicode trong [CVNCor mapping](https://github.com/xulytiengviet/cvncor/blob/main/site/models/cvnss-map-v1.json), blob 608698f2b1b98fdb135cd0ad4314776e9ce8a800. Copyright 2017 UndertheseaNLP, Apache-2.0, xem UNDERTHESEA-LICENSE.txt và [nguồn CVNCor](https://github.com/xulytiengviet/cvncor/blob/main/site/SOURCES.md). Đã trích cột chữ và mở rộng ma trận bằng vần converter, không phải từ điển Hoàng Phê hay bộ từ 20K. Nguồn có nhiễu, tên riêng và dạng không chuẩn.
+- UI lấy cảm hứng từ [FSymbols Linear B](https://fsymbols.com/emoji/collections/linear-b/?lang=vi); không sao chép mã hoặc hình của trang. Ký hiệu hình học LB1 mới, không phải ký tự lịch sử.
