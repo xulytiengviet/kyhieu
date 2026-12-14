@@ -1,0 +1,17 @@
+{
+  "core": {
+    "ok": true,
+    "tests": 23,
+    "failures": []
+  },
+  "forms": 23597,
+  "uniqueFrames": 23597,
+  "source": 6427,
+  "rows": 875,
+  "columns": 27,
+  "status": {
+    "yes": 6415,
+    "unknown": 12752,
+    "bad": 4430
+  }
+}
